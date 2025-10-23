@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>घिमिरे वंशावली</title>
+  <style>
+    :root{
+      --bg:#f6f8fa;
+      --card:#ffffff;
+      --accent:#7b1f1f;
+      --muted:#606060;
+      --shadow: 0 6px 18px rgba(15,15,15,0.06);
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family: "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      margin:0;
+      padding:24px;
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      max-width:1100px;
+      margin: 0 auto 18px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    header h1{
+      margin:0;
+      color:var(--accent);
+      font-size:22px;
+      line-height:1;
+    }
+    .container{
+      max-width:1100px;
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    /* Sidebar card */
+    .card{
+      background:var(--card);
+      padding:14px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .search{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .search input{
+      flex:1;
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid #ddd;
+      font-size:14px;
+    }
+    .instructions{font-size:13px;color:var(--muted);margin-top:6px}
+
+    /* Content area */
+    .content{
+      background:var(--card);
+      padding:18px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .generation{
+      margin-bottom:12px;
+      border-left:4px solid rgba(0,0,0,0.04);
+      padding-left:12px;
+    }
+    details{
+      background:#fbfbfb;
+      margin:8px 0;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #eee;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:700;
+      font-size:15px;
+      list-style:none;
+      outline:none;
+    }
+    details[open] summary{ color:var(--accent) }
+    .person{
+      margin:8px 0 0 10px;
+      font-size:14px;
+      color:#222;
+    }
+    .meta{font-size:13px;color:var(--muted);margin-top:6px}
+
+    /* small screen */
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr; padding-bottom:40px}
+      header{padding-bottom:8px}
+    }
+
+    /* link / contact style */
+    .contact{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .chip{
+      background:#f0f6ff;
+      color:#0645ad;
+      padding:6px 8px;
+      border-radius:999px;
+      font-size:13px;
+      border:1px solid rgba(6,69,173,0.06);
+    }
+
+    /* highlight when searching */
+    .highlight{background:linear-gradient(90deg,#fff3b0,#fff);padding:2px 4px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>घिमिरे वंशावली</h1>
+    <div style="margin-left:auto;color:var(--muted);font-size:13px">HTML • CSS • JavaScript — Expand / Collapse • Search</div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="card" aria-label="Controls">
+      <div class="search">
+        <input id="search" type="search" placeholder="नाम वा शब्द खोज्नुहोस् (उदाह: 'मन्सराम'')" />
+      </div>
+      <div class="instructions">
+        तलको लिस्टमा नाम खोज्न सक्नुहुन्छ, र प्रत्येक व्यक्ति माथि क्लिक गर्दा विस्तृत विवरण खुल्छ।
+        GitHub मा अपलोड गरेपछि index.html खोल्नुभयो भने नै चल्छ।
+      </div>
+
+      <hr style="margin:12px 0;border:none;border-top:1px solid #eee">
+
+      <div style="font-size:13px;color:var(--muted)">
+        Quick tips:
+        <ul style="padding-left:16px;margin:8px 0 0 0;color:var(--muted)">
+          <li>Search: हर अक्षर टाइप गर्दा परिणाम तुरुन्त फिल्टर हुन्छ।</li>
+          <li>Open/Close: कुनै पनि नाममा क्लिक गरी विवरण हेर्नुहोस्।</li>
+          <li>Edit: index.html खोलि तपाईँले चाहनुहुने परिवर्तन सजिलै गर्न सक्नुहुन्छ।</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content" id="tree">
+      <!-- I preserved and structured your original text into expandable blocks.
+           Each major person/branch is a <details> element — click to expand. -->
+      <section class="generation">
+        <details open>
+          <summary>फुर्साभिरे माइला मन्सराम घिमिरे</summary>
+          <div class="person">
+            <p>श्रीमान सोदु घिमिरे — श्रिमती जमुना घिमिरेको साईला छोरा: <strong>हरी नारायण घिमिरे</strong></p>
+            <p class="meta">श्रीमान हरी नारायण जैसी घिमिरे — श्रिमती गंगा घिमिरेका छोरा। तिन भाइ, छोरी दुइ बहिनी:</p>
+
+            <details>
+              <summary>छोरी — जेठी: देउकी घिमिरे (चौरह बागलुङ - काफ्ले)</summary>
+              <div class="person">
+                <p>कान्छी छोरी: लाली घिमिरे (खहरे गुल्मी) पोख्रेल</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>जीजु/बुवा र थप विवरणहरू</summary>
+              <div class="person">
+                <ol>
+                  <li>जेठो जीजू/बुवा: नामदेव जैसी घिमिरे — श्रीमती गोमति घिमिरे</li>
+                  <li>माइलो जीजू/बुवा: मन्सराम जैसी घिमिरे — श्रीमती तोपली घिमिरे</li>
+                  <li>कान्छो जीजू/बुवा: भक्तिराम जैसी घिमिरे — श्रीमती नरिकला घिमिरे</li>
+                </ol>
+              </div>
+            </details>
+
+            <!-- Branch: माइला जीजू बुवा मन्सराम जैसी घिमिरे -->
+            <details>
+              <summary>माइला जीजू बुवा: मन्सराम जैसी घिमिरे — श्रीमती तोपली घिमिरे</summary>
+              <div class="person">
+                <p>छोरा तीन, भाइ छोरी दुई, बहिनी:</p>
+
+                <details>
+                  <summary>छोरी — जेठी: दुर्गा घिमिरे (जहडी) — <em>अर्जेल</em></summary>
+                  <div class="person">...</div>
+                </details>
+
+                <details>
+                  <summary>छोरी — कान्छी: देब कुमारी घिमिरे (दिर्घ घमिर) — पन्थी</summary>
+                  <div class="person">...</div>
+                </details>
+
+                <details>
+                  <summary>जेठा हजुरबुवा: टिकाराम / तिलकराम जैसी घिमिरे (दुईटा बिहे)</summary>
+                  <div class="person">
+                    <p>जेठो हजुरआमा: भानसरी घिमिरे पार्टिको छोरा चार, भाइ, छोरी चार, बहिनी:</p>
+
+                    <ul>
+                      <li>जेठी छोरी: रुनिता घिमिरे (जहदि, ओदारी) — तिवारी</li>
+                      <li>माइली छोरी: धनसरी घिमिरे (बर्दिया) — कंडेल</li>
+                      <li>साइली छोरी: तुल्सा घिमिरे (कपिलवस्तु खैरेनिपुर) — सापकोटा</li>
+                      <li>कान्छी छोरी: सुन्तली (नन्दनगर पिपरा) — भट्टराइ</li>
+                    </ul>
+                  </div>
+                </details>
+
+                <!-- Next sub-branch -->
+                <details>
+                  <summary>जेठो बुवा: भिमलाल घिमिरे — श्रिमती देबकला घिमिरे</summary>
+                  <div class="person">
+                    <p>छोरा दुई, भाई, छोरी एउटी</p>
+                    <p class="meta">Address: Banganga 11 Marthi</p>
+                    <div class="contact">
+                      <span class="chip">9748843476</span>
+                      <span class="chip">+977 9811984947</span>
+                    </div>
+
+                    <ul>
+                      <li>जेठी छोरी: भवि/तुमा घिमिरे (सालझण्डी) — रेग्मी</li>
+                      <li>जेठो छोरा: प्रकाश घिमिरे</li>
+                      <li>कान्छो छोरा: विष्णु घिमिरे — श्रीमती लक्ष्मी घिमिरे — छोरा एक: एलेक्स (टिकाराम) घिमिरे</li>
+                    </ul>
+                  </div>
+                </details>
+
+                <details>
+                  <summary>माइला बुवा: मनिराम घिमिरे — श्रीमती कलावती (कला देवी) घिमिरे</summary>
+                  <div class="person">
+                    <p>छोरा दुई, भाइ, छोरी तीन बहिनी</p>
+                    <ul>
+                      <li>जेठी: कुन्तकला घिमिरे (बर्दिया, धामपुर) — आचार्य</li>
+                      <li>माइली: हिमकला घिमिरे (कपिलवस्तु, भलवाण) — अधिकारी</li>
+                      <li>कान्छी: विष्णु घिमिरे (महेन्द्रनगर, शुक्कद) — लामिछाने</li>
+                    </ul>
+
+                    <details>
+                      <summary>जेठो छोरा: माधव घिमिरे — श्रीमती सरस्वती घिमिरे</summary>
+                      <div class="person">
+                        <p>छोरा एक, छोरी एक</p>
+                        <p>छोरी: लक्ष्मी घिमिरे</p>
+                        <p>छोरा: सौरभ घिमिरे (गोविन्द)</p>
+                      </div>
+                    </details>
+
+                    <details>
+                      <summary>कान्छो छोरा: गोविन्द घिमिरे — श्रीमती रत्ना घिमिरे</summary>
+                      <div class="person">
+                        <p>छोरी: प्रिन्सा/लक्ष्मी घिमिरे</p>
+                      </div>
+                    </details>
+                  </div>
+                </details>
+
+                <details>
+                  <summary>साइला बुवा: खिमलाल घिमिरे — श्रीमती कमला घिमिरे</summary>
+                  <div class="person">
+                    <p>धर्मपुत्र: शिबु घिमिरे</p>
+                  </div>
+                </details>
+
+                <details>
+                  <summary>कान्छो बुवा: पुनराम घिमिरे (अकालमै बित्नु—शारीरिक रुपमा लाटो)</summary>
+                  <div class="person">(बाँच्नुहुन्न)</div>
+                </details>
+              </div>
+            </details>
+
+            <!-- More branches: कन्स्चो हजुरआमा ... -->
+            <details>
+              <summary>कान्छो हजुरआमा: चन्द्रकला घिमिरे पार्टिको</summary>
+              <div class="person">
+                <p>एउटा छोरा, छोरी चार, बहिनी:</p>
+
+                <ul>
+                  <li>जेठी छोरी: माइली मनकली / मुकुनी घिमिरे (सालझण्डी) — सापकोटा</li>
+                  <li>माइली छोरी: उमा घिमिरे — (नोट: ✖️)</li>
+                  <li>साइली छोरी: खिमा घिमिरे — (नोट: ✖️)</li>
+                  <li>कान्छी छोरी: सरिता / साइली — विष्णु घिमिरे (सालझण्डी) — अर्जेल</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>बुवा लेखनाथ घिमिरे (दुई बिहे)</summary>
+              <div class="person">
+                <p>जेठी श्रीमती: विष्णु पोइला गएको — छ: छोरा एक, छोरी एक</p>
+                <ul>
+                  <li>छोरी: निर्मला घिमिरे (कलौनी) — चालिसे</li>
+                  <li>छोरा: निशान घिमिरे</li>
+                </ul>
+
+                <p>कान्छी श्रीमती: कल्पना घिमिरे — छोरा: नितेश घिमिरे</p>
+                <p class="meta">Contact (Lekhnath): 9807508912</p>
+                <p class="meta">Address: Rupandehi Saljhandi -11</p>
+              </div>
+            </details>
+          </div>
+        </details>
+
+        <!-- Next top-level: खिमानन्द/खुमानन्द जैसी घिमिरे branch -->
+        <details>
+          <summary>माइला हजुरबुवा: खिमानन्द / खुमानन्द जैसी घिमिरे — हजुरआमा दमन्तकला घिमिरे</summary>
+          <div class="person">
+            <p>छोरा चार, भाइ, छोरी एउटी</p>
+            <p>छोरी: कमला घिमिरे (कपिलवस्तु, गजेहडा) — शुक्ला</p>
+
+            <details>
+              <summary>जेठो बुवा: तुल्सीराम घिमिरे — श्रीमती शोभि घिमिरे</summary>
+              <div class="person">
+                <p>Name: Tulsi Ram Ghimire</p>
+                <p>Address: Banganga 11 Marthi</p>
+                <p>Contact: +9779807595006</p>
+
+                <ul>
+                  <li>जेठी छोरी: शान्ता घिमिरे (असुरकोट) — घर्ति मगर</li>
+                  <li>माइली छोरी: ललिता घिमिरे (बुटवल देबदह) — गैरे</li>
+                  <li>कान्छी छोरी: गंगा घिमिरे (दाङ प्रति‌ङ्ग्या) — बस्याल</li>
+                </ul>
+
+                <details>
+                  <summary>जेठो छोरा: दुर्गा घिमिरे — श्रीमती पार्वती घिमिरे</summary>
+                  <div class="person">
+                    <p>छोरा: कौशल घिमिरे</p>
+                    <p>Address: Banganga 11 Odari</p>
+                    <p>Contact: +9779807438453</p>
+                  </div>
+                </details>
+
+                <details>
+                  <summary>कान्छो छोरा: कृष्ण घिमिरे</summary>
+                  <div class="person">
+                    <p>Address: Banganga 11 Marthi</p>
+                    <p>Contact: +9779847544620</p>
+                  </div>
+                </details>
+              </div>
+            </details>
+
+            <details>
+              <summary>माइला बुवा: बसन्त घिमिरे — (नोट: ✖️)</summary>
+              <div class="person">(बाँच्नुहुन्न)</div>
+            </details>
+
+            <details>
+              <summary>साइला बुवा: तेजमान घिमिरे — श्रीमती दिलकुमारी घिमिरे</summary>
+             
